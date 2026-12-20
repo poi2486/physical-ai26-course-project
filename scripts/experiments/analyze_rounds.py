@@ -114,7 +114,8 @@ def main():
     for ax, r in zip(axes[0], rounds):
         for o, (x0, x1, y0, y1) in AREA.items():
             ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=BOX, lw=1.4))
-            ax.text((x0 + x1) / 2, y1 + 0.006, f"{o} (evaluation)", ha="center", fontsize=8)
+            above = o == "knife"  # the two boxes touch at a corner, so label the fork's from below
+            ax.text((x0 + x1) / 2, y1 + 0.005 if above else y0 - 0.005, f"{o} (evaluation)", ha="center", va="bottom" if above else "top", fontsize=8)
             if r["starts"]:
                 ax.scatter(*r["starts"][o].T, s=9, c=DATA, label="demonstration" if o == "knife" else None)
             for ok, color, mark, text in ((True, OK, "o", "rollout succeeded"), (False, BAD, "x", "rollout failed")):
