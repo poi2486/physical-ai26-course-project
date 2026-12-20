@@ -22,7 +22,7 @@ Official evaluation file, 50 rollouts, seed 42, checkpoint at step 100,000:
 | Round 2, size-matched control | 99 | 49/50 |
 | Round 2, all episodes | 194 | 44/50 |
 
-The Round 1 policy on its own collection ranges: 49/50.
+On the Round 1 collection ranges: Round 1 policy 49/50, Round 2 policy (all episodes) 0/50.
 
 ## Commands
 
@@ -36,7 +36,7 @@ bash scripts/experiments/train_and_eval.sh r1
 bash scripts/experiments/train_and_eval.sh r2
 ```
 
-Size-matched control: merge `r2/part0`, `r2/part1` and `r2/part2` only, then train with the same settings.
+Size-matched control: merge `r2/part0`, `r2/part1` and `r2/part2` only, then train with the same settings. These are episodes 0-98 of the Round 2 dataset. They miss the coverage requirement in one fork, one knife and one light cell.
 
 ```bash
 # Coverage of the evaluation ranges
