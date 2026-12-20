@@ -12,12 +12,24 @@ All simulator processes run on `cuda:0`; other GPUs are not supported by the sim
 
 `eval/` is unchanged in every branch.
 
+## Results
+
+Official evaluation file, 50 rollouts, seed 42, checkpoint at step 100,000:
+
+| Policy | Episodes | Success |
+|---|---|---|
+| Round 1 | 100 | 1/50 |
+| Round 2, size-matched control | 99 | 49/50 |
+| Round 2, all episodes | 194 | 44/50 |
+
+The Round 1 policy on its own collection ranges: 49/50.
+
 ## Commands
 
 ```bash
 # Round 1, on r1-baseline: 100 episodes, seeds 1001-1004
 bash scripts/experiments/record_parallel.sh r1 25 4 1001
-# Round 2, on r2-coverage: 204 episodes, seeds 2101-2106
+# Round 2, on r2-coverage: 204 attempts (194 saved), seeds 2101-2106
 bash scripts/experiments/record_parallel.sh r2 34 6 2101
 # Merge, train ACT for 100,000 steps (seed 1000), evaluate the last checkpoint: 50 rollouts, seed 42
 bash scripts/experiments/train_and_eval.sh r1
@@ -39,6 +51,8 @@ python scripts/experiments/rollout_video.py --video_dir outputs/videos/<name> <a
 ```
 
 Pass all specs in one `verify` call: each call replaces the figures of the previous one.
+
+`rollout.py` names its per-episode log by the second. Do not start two rollouts in the same second, or both write to the same file.
 
 ## Changes to the state machine
 
