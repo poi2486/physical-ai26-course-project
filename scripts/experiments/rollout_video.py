@@ -51,7 +51,7 @@ class _Observer:
             robot = env.scene["robot"]
             row = [self.n] + [round(float(v), 4) for name in ("knife", "fork") for v in env.scene[name].data.root_pos_w[0] - origin]
             hand = robot.data.body_pos_w[0, robot.data.body_names.index("panda_hand")] - origin
-            self.rows.append(row + [round(float(v), 4) for v in hand])
+            self.rows.append(row + [round(float(v), 4) for v in hand] + [round(float(robot.data.joint_pos[0, robot.data.joint_names.index(f"panda_finger_joint{i}")]), 4) for i in (1, 2)])
         self.n += 1
 
     def end(self, episode, status):
@@ -60,7 +60,7 @@ class _Observer:
             self.pipe.wait()
             self.tmp.rename(self.dir / f"ep{episode:03d}_{status}.mp4")
         self.tracks.write(_vjson.dumps({"episode": episode, "status": status, "steps": self.n,
-                                        "columns": ["step", "knife_x", "knife_y", "knife_z", "fork_x", "fork_y", "fork_z", "hand_x", "hand_y", "hand_z"],
+                                        "columns": ["step", "knife_x", "knife_y", "knife_z", "fork_x", "fork_y", "fork_z", "hand_x", "hand_y", "hand_z", "finger1", "finger2"],
                                         "track": self.rows}) + "\\n")
         self.tracks.flush()
         self._clear()

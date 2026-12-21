@@ -4,7 +4,7 @@ import sys, json, numpy as np
 for d in sys.argv[1:]:
     n, bad = 0, []
     for line in open(d.rstrip("/") + "/tracks.jsonl"):
-        e = json.loads(line); a = np.array(e["track"], dtype=float)[:, 1:]; n += 1
+        e = json.loads(line); a = np.array(e["track"], dtype=float)[:, 1:10]; n += 1
         P = a.reshape(len(a), 3, 3)                                   # knife, fork, hand; x y z in m
         nan = ~np.isfinite(a).all(1)
         far = (np.abs(np.nan_to_num(P) - [7.0, 2.9, 0.8]) > 2.0).any((1, 2)) & ~nan

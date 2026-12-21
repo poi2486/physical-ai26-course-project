@@ -36,6 +36,17 @@ Further runs, successes in 50 rollouts (start conditions: seed 42, last column s
 
 Round 2 policy (seed 1000), official range, seed 42: checkpoint 20,000 17/50, checkpoint 60,000 46/50, last checkpoint with 50 of 100 predicted actions executed 45/50.
 
+Finished placements (stricter rule: official rule, gripper open, both utensils at most 1 cm above their resting height, held for 1 s), 50 rollouts, seed 42. Every rollout is listed in `scripts/experiments/finished_results.csv`:
+
+| Policy | Start range | Official rule met | Finished |
+|---|---|---|---|
+| Round 1 | Round 1 | 48 | 47 |
+| Control | official | 46 | 43 |
+| Round 2 | official | 47 | 43 |
+| Round 1 + Round 2 | official | 45 | 41 |
+
+The plate position is not recorded. In the CSV, `official_by_start_plate` is also 1 for Round 2 episode 13 and control episodes 39 and 47, but the videos show that the plate had been pushed, so the table does not count them. Control episodes 36 and 48 are estimates for the same reason. In 8 finished rollouts the knife ends 2.2 cm below its resting height, which the rule does not exclude.
+
 ## Commands
 
 ```bash
@@ -69,6 +80,11 @@ Other checkpoints: change `checkpoints/last` in `--policy_checkpoint_path`. Fewe
 python scripts/rollout.py --task=scripts/experiments/cutlery_in_range_eval.py --eval_rounds=50 --seed=42 <policy arguments>
 # The same rollout with a video and object tracks per episode
 python scripts/experiments/rollout_video.py --video_dir outputs/videos/<name> <all rollout.py arguments>
+# Finished placements; for the Round 1 ranges use cutlery_finished_in_range_eval.py
+python scripts/experiments/rollout_video.py --video_dir outputs/videos/<name> --task=scripts/experiments/cutlery_finished_eval.py --eval_rounds=50 --seed=42 <policy arguments>
+python3 scripts/experiments/finished_summary.py outputs/videos/<name> > results.csv
+# Figure 5 of the report, from the recorded tracks (needs matplotlib)
+python3 scripts/experiments/reach_figure.py outputs/videos reach.png
 # Frame-level check of the demonstrations (second argument: only the first N episodes)
 .venv/bin/python scripts/experiments/demo_audit.py datasets/r2/all 99
 # First error of every failed rollout, from the recorded tracks
